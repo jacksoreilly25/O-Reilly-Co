@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -189,13 +189,40 @@
     .price span { font: 1rem system-ui, sans-serif; }
     .early-access { background: var(--green); color: var(--cream); }
     footer { padding: 2rem 7vw; }
+    @media (max-width: 700px) {
+      .hero { min-height: auto; padding: 2.75rem 1.25rem 3rem; }
+      .oasis-logo { width: min(100%, 29rem); }
+      .full-name { font-size: .8rem; letter-spacing: .09em; }
+      .gold-rule { margin-bottom: 1.25rem; }
+      .actions { display: grid; width: min(100%, 24rem); }
+      .button { padding-inline: .85rem; text-align: center; }
+      .section { padding: 3rem 1.25rem; }
+      .dashboard, .pricing-card { padding: 1rem; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics dd { font-size: clamp(1.15rem, 5vw, 1.75rem); }
+      .forecast-table { table-layout: fixed; font-size: .875rem; }
+      .forecast-table th, .forecast-table td { padding: .4rem .2rem; }
+      .forecast-table thead th { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 360px) {
+      .dashboard { padding: .75rem; }
+      .metrics { gap: .5rem; }
+      .metrics div { padding: .5rem; }
+      .forecast-table th:first-child { width: 20%; }
+    }
   </style>
+  <link rel="stylesheet" href="/mobile-nav.css">
+  <script src="/mobile-nav.js" defer></script>
 </head>
 
 <body>
-  <header class="navigation">
+  <header class="navigation site-header" data-site-menu>
     <a class="brand" href="/">O’Reilly &amp; Co.</a>
-    <nav aria-label="OASIS navigation">
+    <button class="menu-toggle" type="button" aria-controls="oasis-navigation" aria-expanded="false" hidden>
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="menu-links" id="oasis-navigation" aria-label="OASIS navigation">
       <a href="#platform">Platform</a>
       <a href="#how-it-works">How it works</a>
       <a href="#preview">Dashboard preview</a>
