@@ -17,7 +17,8 @@ a { color: var(--green); text-decoration: none; }
 .monogram { font-family: var(--serif); font-size: 2.4rem; line-height: 1; position: relative; width: 3rem; height: 2.8rem; display: inline-block; }
 .monogram .o { position: absolute; left: 0; top: -.2rem; }
 .monogram .c { position: absolute; left: .75rem; top: .45rem; }
-.nav nav { display: flex; gap: 2rem; align-items: center; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.nav .nav-left, .nav .nav-right { display: flex; gap: clamp(.9rem, 1.8vw, 2rem); align-items: center; }
+.nav .menu-links { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
 .nav nav a:hover { color: var(--tan); }
 .btn-outline { border: 1px solid var(--green); padding: .5rem 1.1rem; }
 .btn-outline:hover { background: var(--green); color: var(--cream) !important; }
@@ -37,7 +38,7 @@ h3 { font-size: 1.6rem; margin-bottom: .5rem; }
 .hero h1 { font-size: clamp(2.6rem, 6.5vw, 5.5rem); line-height: 1.08; text-transform: uppercase; letter-spacing: .02em; max-width: 14ch; }
 .rule { width: 90px; height: 2px; background: var(--tan); margin: 2.5rem 0 1.5rem; }
 .tagline1 { font-size: 1.2rem; margin-bottom: 2.5rem; }
-.tagline2 { font-size: 1.2.rem; margin-bottom: 2.5rem; }
+.tagline2 { margin-bottom: 2.5rem; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
 .card { border-top: 1px solid var(--green); padding-top: 1.5rem; }
@@ -57,7 +58,6 @@ footer { text-align: center; padding: 3rem 8vw; border-top: 1px solid var(--line
 .small { font-size: .8rem; opacity: .8; }
 
 @media (max-width: 700px) {
-  .nav nav a:not(.btn-outline) { display: none; }
   .section { padding: 5rem 7vw; }
 }
 
@@ -255,7 +255,10 @@ nav a.active::after { transform: scaleX(1); }
 
 /* CENTERED BRAND: wordmark at top -> OC logo on scroll */
 .nav { display: grid; grid-template-columns: 1fr auto 1fr; }
-.nav .nav-right { justify-content: flex-end; }
+.nav .menu-links { display: contents; }
+.nav .nav-left { grid-area: 1 / 1; }
+.nav .brand { grid-area: 1 / 2; }
+.nav .nav-right { grid-area: 1 / 3; justify-content: flex-end; }
 
 .brand {
   display: grid;
@@ -285,7 +288,6 @@ nav a.active::after { transform: scaleX(1); }
 .nav.scrolled .brand-word { opacity: 0; transform: scale(.85); letter-spacing: -0.02em; pointer-events: none; }
 .nav.scrolled .brand-mark { opacity: 1; transform: scale(1); }
 
-@media (max-width: 700px) { .brand-word { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .brand-word, .brand-mark { transition: none; } }
 
 .bai {
@@ -364,4 +366,53 @@ nav a.active::after { transform: scaleX(1); }
 /* Phone: stack the cards */
 @media (max-width: 640px) {
   #services .grid { grid-template-columns: 1fr !important; }
+}
+
+
+@media (max-width: 960px) {
+  .nav .brand { grid-area: 1 / 1; justify-self: start; }
+  .nav .brand-word { font-size: 1.3rem; }
+  .nav.scrolled .brand-word { opacity: 1; transform: none; letter-spacing: .04em; pointer-events: auto; }
+  .nav .brand-mark { display: none; }
+  .nav .nav-left, .nav .nav-right { grid-area: auto; display: grid; gap: 0; }
+  .nav .nav-right { justify-content: stretch; }
+  .nav .menu-links .btn-outline { border: 0; }
+  .nav .menu-links a::after { display: none; }
+  .nav .menu-links .btn-outline:hover { background: var(--cream-dark); color: var(--green) !important; }
+}
+
+@media (max-width: 700px) {
+  .hero, .section, .bai { padding: 3.25rem 1.25rem; }
+  .hero { min-height: auto; }
+  .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(1.85rem, 7.2vw, 3rem);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .hero .rule { margin: 1.5rem 0 1rem; }
+  .tagline1 { font-size: 1.1rem; margin-bottom: .75rem; }
+  .tagline2 { margin-bottom: 1.5rem; }
+  h2 { margin-bottom: 1.5rem; line-height: 1.2; }
+  .lead { font-size: 1rem; }
+  .hero .btn, .contact .btn {
+    width: min(100%, 24rem);
+    text-align: center;
+    padding-inline: .75rem;
+    overflow-wrap: anywhere;
+  }
+  #services .grid { gap: 1.5rem !important; }
+  .about-intro, .bai-lead { margin-bottom: 2rem; }
+  .giving-section { margin-top: 2.5rem; }
+  .repo-grid { margin-top: 1.5rem; gap: 1rem; }
+  .repo-card, .bai-step { padding: 1.125rem; }
+  .bai-steps { margin-bottom: 2rem; }
+  .bai-actions { display: grid; gap: .75rem; width: min(100%, 24rem); margin-inline: auto; }
+  .section .eyebrow, .hero .eyebrow, .value-subtitle, .repo-role { color: #785f36; }
+  .giving-section .eyebrow, .contact .eyebrow { color: var(--tan); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; translate: none; transition: none; }
 }

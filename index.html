@@ -9,17 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/mobile-nav.css">
+  <script src="/mobile-nav.js" defer></script>
   <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
 </head>
 <body>
-  <header class="nav">
-    <nav class="nav-left">
-      <a href="#services">Services</a>
-      <a href="/oasis/">OASIS</a>
-      <a href="#approach">Approach</a>
-      <a href="#about">About</a>
-    </nav>
-
+  <header class="nav site-header" data-site-menu>
     <a href="#top" class="brand" aria-label="O’Reilly & Co. home">
       <span class="brand-word">O’Reilly &amp; Co</span>
       <svg class="brand-mark" viewBox="0 0 185 204" aria-hidden="true">
@@ -27,8 +22,19 @@
       </svg>
     </a>
 
-    <nav class="nav-right">
-      <a href="#contact" class="btn-outline">Contact</a>
+    <button class="menu-toggle" type="button" aria-controls="home-navigation" aria-expanded="false" hidden>
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="menu-links" id="home-navigation" aria-label="Main navigation">
+      <div class="nav-left">
+        <a href="#services">Services</a>
+        <a href="/oasis/">OASIS</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="#contact" class="btn-outline">Contact</a>
+      </div>
     </nav>
   </header>
 
@@ -104,9 +110,10 @@
       Join waitlist for data setup pricing estimate. After setup, ~$50/month to continue usage.
     </p>
 
-    <a class="bai-cta" href="/oasis/">Explore OASIS</a>
-
-    <a class="bai-cta" href="mailto:oreillyandco.llc@gmail.com?subject=Business%20AI%20Waitlist">Join the waitlist</a>
+    <div class="bai-actions">
+      <a class="bai-cta" href="/oasis/">Explore OASIS</a>
+      <a class="bai-cta" href="mailto:oreillyandco.llc@gmail.com?subject=Business%20AI%20Waitlist">Join the waitlist</a>
+    </div>
   </div>
 </section>
     
@@ -219,8 +226,5 @@
   </footer>
 
   <script src="script.js"></script>
-</body>
-</html>
-
 </body>
 </html>
