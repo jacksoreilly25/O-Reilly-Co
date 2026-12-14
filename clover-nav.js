@@ -2,9 +2,9 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const animationPath = "/clover-jump-loop.gif";
   const jumpDuration = 1430;
-  const navigationKey = "clover-oasis-click";
+  const navigationKey = "clover-ores-click";
   const homeSections = new Set(["#services", "#approach", "#about"]);
-  const oasisPath = /^\/oasis\/?$/;
+  const oresPath = /^\/ores\/?$/;
   let sprite;
   let stopPlayback = () => {};
 
@@ -79,13 +79,13 @@
 
     if (destination.pathname === location.pathname && homeSections.has(destination.hash)) {
       playClover();
-    } else if (oasisPath.test(destination.pathname)) {
+    } else if (oresPath.test(destination.pathname)) {
       // Let the link navigate normally and play on the destination page.
       sessionStorage.setItem(navigationKey, String(Date.now()));
     }
   });
 
-  if (oasisPath.test(location.pathname)) {
+  if (oresPath.test(location.pathname)) {
     const clickedAt = Number(sessionStorage.getItem(navigationKey));
     sessionStorage.removeItem(navigationKey);
     const elapsed = Date.now() - clickedAt;

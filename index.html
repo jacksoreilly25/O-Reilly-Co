@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="O’Reilly &amp; Co. builds OASIS, practical AI and business intelligence software for small businesses.">
+  <meta name="description" content="O’Reilly &amp; Co. builds ORES, practical AI and business intelligence software for small businesses.">
   <title>O’Reilly &amp; Co. | Better systems for small business</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
@@ -434,7 +434,7 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
       <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
     </button>
     <nav class="menu-links" id="home-navigation" aria-label="Main navigation">
-      <a href="/oasis/">OASIS By O'Reilly & Co.</a>
+      <a href="/ores/">ORES By O'Reilly & Co.</a>
       <a href="#services">Product preview</a>
       <a href="#approach">Approach</a>
       <a href="#about">About</a>
@@ -447,8 +447,8 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
       <div class="hero-copy">
         <p class="eyebrow location">Athens, Georgia</p>
         <h1 id="home-title">Better systems.<br><em>Better decisions.</em></h1>
-        <p class="hero-intro">OASIS brings six core functions into one workspace for small businesses. Ask questions about your own numbers and see what needs your attention.</p>
-        <ul class="business-functions" role="list" aria-label="OASIS business functions">
+        <p class="hero-intro">ORES brings six core functions into one workspace for small businesses. Ask questions about your own numbers and see what needs your attention.</p>
+        <ul class="business-functions" role="list" aria-label="ORES business functions">
           <li>Compliance</li>
           <li>Human Resources</li>
           <li>Risk Management</li>
@@ -457,14 +457,14 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
           <li>Treasury</li>
         </ul>
         <div class="actions">
-          <a class="button primary" href="/oasis/">Explore OASIS by O'Reilly & Co.<span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="/ores/">Explore ORES by O'Reilly & Co.<span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#services">See what it can do <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
       <section class="hero-preview" aria-labelledby="workspace-title">
         <header class="preview-header">
-          <h2 id="workspace-title">OASIS By O'Reilly & Co.</h2>
+          <h2 id="workspace-title">ORES By O'Reilly & Co.</h2>
           <div class="preview-meta">
             <span class="sample-tag">Sample data</span>
             <div class="robot-mascot" aria-hidden="true">
@@ -527,10 +527,10 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
       <div class="frame product-inner" id="business-ai">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Inside OASIS By O'Reilly & Co.</p>
+            <p class="eyebrow">Inside ORES By O'Reilly & Co.</p>
             <h2 id="product-title">A clearer view of your business.</h2>
           </div>
-          <a class="text-link" href="/oasis/#preview">See the dashboard <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/ores/#preview">See the dashboard <span aria-hidden="true">↗</span></a>
         </div>
         <div class="gallery" id="projects">
           <a class="gallery-card" href="#cash-example">
@@ -579,7 +579,7 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
         <p class="eyebrow">About O’Reilly &amp; Co.</p>
         <h2 id="about-title">Built on better systems.</h2>
         <p>O’Reilly &amp; Co. helps businesses work smarter by combining practical technology with clear thinking. No hype, just systems that deliver meaningful results.</p>
-        <p>We’re building OASIS for the small businesses that keep Athens, greater Atlanta, and communities like them running.</p>
+        <p>We’re building ORES for the small businesses that keep Athens, greater Atlanta, and communities like them running.</p>
       </div>
       <div class="values">
         <h3>What we stand for</h3>
@@ -596,10 +596,10 @@ main > section:not(.hero) h2 { font-size: clamp(2.1rem, 4.55vw, 4.75rem); line-h
       <div class="frame contact-inner">
         <div>
           <h2 id="contact-title">Modern solutions.<br>Meaningful results.</h2>
-          <p>Tell us about your business and what you’d like OASIS to help you answer.</p>
+          <p>Tell us about your business and what you’d like ORES to help you answer.</p>
         </div>
         <div class="actions">
-          <a class="button primary" href="/oasis/#early-access">Request early access <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="/ores/#early-access">Request early access <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="mailto:oreillyandco.llc@gmail.com">Email us <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -660,9 +660,9 @@ mobile.addEventListener("change", () => setMenuOpen(false));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const animationPath = "/clover-jump-loop.gif";
   const jumpDuration = 1430;
-  const navigationKey = "clover-oasis-click";
+  const navigationKey = "clover-ores-click";
   const homeSections = new Set(["#services", "#approach", "#about"]);
-  const oasisPath = /^\/oasis\/?$/;
+  const oresPath = /^\/ores\/?$/;
   let sprite;
   let stopPlayback = () => {};
 
@@ -737,13 +737,13 @@ mobile.addEventListener("change", () => setMenuOpen(false));
 
     if (destination.pathname === location.pathname && homeSections.has(destination.hash)) {
       playClover();
-    } else if (oasisPath.test(destination.pathname)) {
+    } else if (oresPath.test(destination.pathname)) {
       // Let the link navigate normally and play on the destination page.
       sessionStorage.setItem(navigationKey, String(Date.now()));
     }
   });
 
-  if (oasisPath.test(location.pathname)) {
+  if (oresPath.test(location.pathname)) {
     const clickedAt = Number(sessionStorage.getItem(navigationKey));
     sessionStorage.removeItem(navigationKey);
     const elapsed = Date.now() - clickedAt;
