@@ -1,1 +1,443 @@
-<!doctype html><title>ORES | O’Reilly &amp; Co.</title>
+<!doctype html>
+<html lang="en">
+  <script src="/clover-nav.js" defer></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORES | O’Reilly &amp; Co.</title>
+  <meta name="description" content="ORES (Optimal Reasoning Engine &amp; System) is a self-service AI and business intelligence platform in development by O’Reilly &amp; Co.">
+  <link rel="canonical" href="https://www.oreilly-and.co/ores/">
+
+  <style>
+    :root {
+      --green: #1f3d2c;
+      --forest: #142b1f;
+      --cream: #f6f1e6;
+      --linen: #efe7d6;
+      --gold: #b49a6b;
+      --light-gold: #d4bd92;
+      --border: #d6cab4;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--green);
+      background: var(--cream);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 0.75rem;
+      font: 400 1.65rem/1.15 var(--serif);
+    }
+
+    h2 { font-size: clamp(2rem, 5vw, 3.3rem); }
+    p { margin: 0 0 1rem; }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      padding: 1rem 7vw;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigation nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .navigation a { text-decoration: none; }
+    .navigation a:hover { text-decoration: underline; }
+    .brand { font: 1.3rem var(--serif); }
+
+    .hero {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      min-height: 72vh;
+      padding: clamp(3.5rem, 9vw, 7rem) 6vw;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #284b36, var(--forest));
+      color: var(--cream);
+    }
+
+    .ores-logo {
+      display: block;
+      width: min(84vw, 36rem);
+      height: auto;
+    }
+
+    .full-name {
+      color: var(--light-gold);
+      font-size: 0.875rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .gold-rule {
+      width: 5rem;
+      height: 1px;
+      margin: 0.75rem 0 1.75rem;
+      background: var(--gold);
+    }
+
+    .hero-description { max-width: 38rem; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid currentColor;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .button:hover { text-decoration: underline; }
+    .button-light { background: var(--cream); color: var(--forest); }
+    .button-dark { background: var(--green); color: var(--cream); }
+
+    .section { padding: clamp(3rem, 8vw, 6rem) 7vw; }
+    .section-alt { background: var(--linen); }
+    .inner { max-width: 70rem; margin: 0 auto; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      border-top: 1px solid var(--gold);
+      padding-top: 1rem;
+    }
+
+    .dashboard {
+      margin-top: 1.5rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      background: #fffdf8;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .metrics div { padding: 0.75rem; border: 1px solid var(--border); }
+    .metrics dt { font-size: 0.875rem; }
+    .metrics dd { margin: 0; font: 1.75rem var(--serif); }
+
+    details {
+      margin-top: 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    summary { padding: 0.75rem; cursor: pointer; font-weight: 600; }
+    .answer { padding: 0 0.75rem 0.75rem; }
+    .answer > :last-child { margin-bottom: 0; }
+
+    .forecast-table {
+      width: 100%;
+      max-width: 35rem;
+      margin: 1rem 0;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .forecast-table th, .forecast-table td {
+      padding: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .forecast-table th:first-child { text-align: left; }
+
+    .pricing, .early-access, footer { text-align: center; }
+
+    .pricing-card {
+      max-width: 27rem;
+      margin: 1.5rem auto 0;
+      padding: 1.5rem;
+      border: 1px solid var(--green);
+    }
+
+    .price { margin-bottom: 0.5rem; font: 3.5rem var(--serif); }
+    .price span { font: 1rem system-ui, sans-serif; }
+    .early-access { background: var(--green); color: var(--cream); }
+    footer { padding: 2rem 7vw; }
+    @media (max-width: 700px) {
+      .hero { min-height: auto; padding: 2.75rem 1.25rem 3rem; }
+      .ores-logo { width: min(100%, 29rem); }
+      .full-name { font-size: .8rem; letter-spacing: .09em; }
+      .gold-rule { margin-bottom: 1.25rem; }
+      .actions { display: grid; width: min(100%, 24rem); }
+      .button { padding-inline: .85rem; text-align: center; }
+      .section { padding: 3rem 1.25rem; }
+      .dashboard, .pricing-card { padding: 1rem; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics dd { font-size: clamp(1.15rem, 5vw, 1.75rem); }
+      .forecast-table { table-layout: fixed; font-size: .875rem; }
+      .forecast-table th, .forecast-table td { padding: .4rem .2rem; }
+      .forecast-table thead th { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 360px) {
+      .dashboard { padding: .75rem; }
+      .metrics { gap: .5rem; }
+      .metrics div { padding: .5rem; }
+      .forecast-table th:first-child { width: 20%; }
+    }
+  </style>
+  <link rel="stylesheet" href="/mobile-nav.css">
+  <script src="/mobile-nav.js" defer></script>
+</head>
+
+<body>
+  <header class="navigation site-header" data-site-menu>
+    <a class="brand" href="/">O’Reilly &amp; Co.</a>
+    <button class="menu-toggle" type="button" aria-controls="ores-navigation" aria-expanded="false" hidden>
+      <span>Menu</span><span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="menu-links" id="ores-navigation" aria-label="ORES navigation">
+      <a href="#platform">Platform</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#preview">Dashboard preview</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>
+        <svg class="ores-logo" xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 600 166" role="img"
+             aria-labelledby="ores-logo-title">
+          <title id="ores-logo-title">ORES by O’Reilly &amp; Co.</title>
+          <defs>
+            <mask id="ores-sunset-cutouts" maskUnits="userSpaceOnUse"
+                  x="0" y="0" width="164" height="166">
+              <rect width="164" height="166" fill="white"/>
+              <path fill="black"
+                    d="M46 103V78c0-29 16-53 36-53s36 24 36 53v25Z"/>
+              <ellipse cx="82" cy="105" rx="55" ry="4"/>
+              <ellipse cx="82" cy="120" rx="41" ry="3.5"/>
+              <ellipse cx="82" cy="133" rx="27" ry="3"/>
+              <ellipse cx="82" cy="144" rx="13" ry="2.5"/>
+            </mask>
+          </defs>
+          <circle cx="82" cy="83" r="72" fill="#f6f1e6"
+                  mask="url(#ores-sunset-cutouts)"/>
+          <path d="M51 100a31 31 0 0 1 62 0Z" fill="#c5a166"/>
+          <path d="M178 18v130" stroke="#c5a166" stroke-width="3"/>
+          <text x="200" y="103" fill="#f6f1e6" font-family="Georgia, serif"
+                font-weight="700" font-size="104" letter-spacing="2">ORES</text>
+          <text x="205" y="139" fill="#d4bd92" font-family="Arial, sans-serif"
+                font-weight="700" font-size="19" letter-spacing="5">BY O’REILLY &amp; CO.</text>
+        </svg>
+      </h1>
+      <p class="full-name">Organizational AI System &amp; Intelligence Solution</p>
+      <div class="gold-rule" aria-hidden="true"></div>
+      <h2>Your business. Connected.</h2>
+      <p class="hero-description">
+        ORES brings six business functions into one self-service platform.
+        Connect the data you choose and ask questions in plain language.
+      </p>
+      <div class="actions">
+        <a class="button button-light" href="#early-access">Request Early Access</a>
+        <a class="button" href="#preview">Explore ORES</a>
+      </div>
+    </section>
+
+    <section class="section" id="platform">
+      <div class="inner">
+        <h2>Six organizational functions</h2>
+        <p>ORES is currently in development for small businesses.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Compliance</h3>
+            <p>Organize policies and review records for gaps that need attention.</p>
+          </article>
+          <article class="card">
+            <h3>Human Resources</h3>
+            <p>Find workforce information and spot trends in the records you connect.</p>
+          </article>
+          <article class="card">
+            <h3>Risk Management</h3>
+            <p>Review emerging risks and inconsistencies across operations.</p>
+          </article>
+          <article class="card">
+            <h3>Information Technology</h3>
+            <p>Find information about systems, connected resources, and technology records.</p>
+          </article>
+          <article class="card">
+            <h3>Sales</h3>
+            <p>Track sales trends and see which products are moving fastest.</p>
+          </article>
+          <article class="card">
+            <h3>Treasury</h3>
+            <p>Forecast cash, review payment dates, and plan for shortfalls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how-it-works">
+      <div class="inner">
+        <h2>How it works</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Connect</h3>
+            <p>Set up ORES yourself and choose which sales, inventory, or business records to connect.</p>
+          </article>
+          <article class="card">
+            <h3>Ask</h3>
+            <p>Ask a question in plain language using the data you’ve connected.</p>
+          </article>
+          <article class="card">
+            <h3>Act</h3>
+            <p>Review the answer and decide what to do next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preview">
+      <div class="inner">
+        <h2>Explore the dashboard</h2>
+        <p>Open a question to see an example response using sample data.</p>
+
+        <div class="dashboard">
+          <h3>Sales overview</h3>
+          <dl class="metrics">
+            <div><dt>Monthly revenue</dt><dd>$42,850</dd></div>
+            <div><dt>Orders this month</dt><dd>318</dd></div>
+            <div><dt>Low-stock items</dt><dd>3</dd></div>
+          </dl>
+
+          <h3>Ask ORES</h3>
+
+          <details>
+            <summary>What’s selling fastest this month?</summary>
+            <div class="answer">
+              <p>The Starter Kit leads with 92 units sold, followed by the Refill Pack with 68 and the Essentials Bundle with 54.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Which inventory items are running low?</summary>
+            <div class="answer">
+              <p>The Starter Kit, Refill Pack, and Travel Case are below their reorder points.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>How do sales compare with last month?</summary>
+            <div class="answer">
+              <p>Revenue rose from $39,500 to $42,850, an increase of about 8.5%.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Where could cash run low over the next six weeks?</summary>
+            <div class="answer">
+              <h3>Six-week cash flow forecast</h3>
+              <p>
+                Starting cash is $12,000. With the current payment dates, Week 2
+                ends $4,000 short. Ask the customer to pay an existing $8,000
+                invoice in Week 2 instead of Week 3. If they agree, Week 2 ends
+                with $4,000 in cash before financing.
+              </p>
+
+              <table class="forecast-table">
+                <caption>Closing cash by week, before financing</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Week</th>
+                    <th scope="col">Current dates</th>
+                    <th scope="col">Earlier payment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td>$6,000</td><td>$6,000</td></tr>
+                  <tr><th scope="row">2</th><td>−$4,000</td><td>$4,000</td></tr>
+                  <tr><th scope="row">3</th><td>$10,000</td><td>$10,000</td></tr>
+                  <tr><th scope="row">4</th><td>$13,000</td><td>$13,000</td></tr>
+                  <tr><th scope="row">5</th><td>$15,000</td><td>$15,000</td></tr>
+                  <tr><th scope="row">6</th><td>$20,000</td><td>$20,000</td></tr>
+                </tbody>
+              </table>
+
+              <p>
+                The earlier payment frees up $8,000 of working cash in Week 2.
+                Six-week sales and recognized revenue stay the same. Both
+                forecasts show $60,000 in customer receipts, $52,000 in
+                operating payments, and $20,000 in ending cash before financing.
+              </p>
+              <p>
+                <strong>Suggested reserve-line action.</strong> To reach a $5,000
+                cash buffer, consider drawing $1,000 in Week 2 if the earlier
+                payment is confirmed, or $9,000 if payment stays in Week 3.
+                Check available credit and borrowing costs first. Plan to repay
+                in Week 3 if collections leave enough cash to maintain the
+                buffer. The forecast excludes interest and fees.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt pricing" id="pricing">
+      <div class="inner">
+        <h2>Planned pricing</h2>
+        <div class="pricing-card">
+          <h3>ORES subscription</h3>
+          <p class="price">$50 <span>/ month</span></p>
+          <p>Self-service setup only. No implementation fees.</p>
+          <a class="button button-dark" href="#early-access">Request Early Access</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section early-access" id="early-access">
+      <div class="inner">
+        <h2>Request early access</h2>
+        <p>Join the waitlist for updates on ORES availability.</p>
+        <a class="button button-light"
+           href="mailto:oreillyandco.llc@gmail.com?subject=ORES%20Early%20Access">
+          Email to Join the Waitlist
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/">O’Reilly &amp; Co.</a>
+  </footer>
+</body>
+</html>
